@@ -1,0 +1,5 @@
+FROM debian:12-slim
+RUN apt-get update && apt-get install -y --no-install-recommends aide && rm -rf /var/lib/apt/lists/*
+COPY aide.conf /etc/aide/aide.conf
+WORKDIR /work
+CMD ["sh", "-lc", "sleep infinity"]

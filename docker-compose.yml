@@ -1,0 +1,14 @@
+services:
+  fim:
+    build:
+      context: .
+      dockerfile: Dockerfile.fim
+    volumes:
+      - ./watched:/data:rw
+      - ./aide.conf:/etc/aide/aide.conf:ro   # <— MONTA EL CONF CORREGIDO
+      - aide-db:/var/lib/aide
+    command: ["sh", "-lc", "sleep infinity"]
+
+volumes:
+  aide-db:
+
